@@ -1,0 +1,48 @@
+# PyInstaller 的 Windows 版本资源：exe 右键「属性 → 详细信息」看到的就是这些。
+# `FileVersion` 必须与 symmix/__init__.py 的 __version__ 一致
+# （tests/test_core.py::test_exe_version_resource_matches_app_version 会比对）。
+#
+# 为什么**只写一张英文表**（T52）：不是偷懒，是 Windows 的规矩逼出来的。
+# * 属性页只显示 `VarFileInfo\Translation` 的**第一条**，压根不按界面语言协商。
+#   实测（同一份 exe，只换资源写法，用属性页同一套属性系统
+#   `Shell.Application` 的 `System.FileDescription` 去读，中文 Windows 11 / zh-CN）：
+#     表格英在前 + Translation [1033,2052] -> 显示英文
+#     表格中在前 + Translation [1033,2052] -> 仍显示英文（表格排列顺序无关）
+#     任意顺序      + Translation [2052,1033] -> 显示中文
+#   `.NET` 的 `FileVersionInfo` 读数完全一样。也就是说"英文在前兜底、中文在后"
+#   等价于"全世界的系统都显示英文"，中文那句永远出不来（当初的假设是错的）。
+# * 反过来把中文放第一条也不行：英文 / 日文 / 德文系统全变成中文，
+#   没装中日韩字体的机器上就是**一串方块** —— 正是 T52 当初要消除的现象。
+# * 结论：只留一张纯 ASCII 的英文表。任何语言的系统读到同一句，
+#   既看得懂、又绝不会出现方块；「语言」那行也只写英语(美国)，不撒谎。
+# * 所有字符串必须是**纯 ASCII**（不许夹中文标点 / 全角空格），
+#   `tests/test_core.py::test_exe_version_resource_is_english_only` 会逐字节检查。
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 2, 0, 0),
+    prodvers=(1, 2, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        u'040904b0',
+        [StringStruct(u'CompanyName', u'Scott Yang'),
+         StringStruct(u'FileDescription', u'Symmix - local music player + photo wall'),
+         StringStruct(u'FileVersion', u'1.2.0.0'),
+         StringStruct(u'InternalName', u'Symmix'),
+         StringStruct(u'LegalCopyright', u'MIT License (c) 2026 Scott Yang'),
+         StringStruct(u'OriginalFilename', u'Symmix.exe'),
+         StringStruct(u'ProductName', u'Symmix'),
+         StringStruct(u'ProductVersion', u'1.2.0.0')])
+    ]),
+    # 只登记这一个 (langid, codepage)：en-US / Unicode。
+    # 多登记一条却没人显示，只会让用户以为"中文系统上会显示中文"。
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)

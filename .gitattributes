@@ -1,0 +1,3 @@
+# Windows batch files must keep CRLF line endings:
+# cmd.exe misparses LF + UTF-8 (chcp 65001) batch files with Chinese text.
+*.bat -text

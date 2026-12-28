@@ -1,0 +1,37 @@
+# ── 虚拟环境与缓存 / Virtualenv & caches ──────────────────────────────
+.venv/
+.venv*/
+.venv312/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ── 截图草稿（tests/ui_smoke.py .shots）/ Smoke screenshots ───────────
+.shots/
+
+# ── 运行期文件（与程序同目录）/ Runtime files next to the program ─────
+config.json
+cache.json
+symmix_error.log
+*.tmp
+
+# ── 用户数据（收藏 / 笔记 / 歌词 / 歌单 / 标签备份）/ User data ───────
+data/
+
+# ── 打包输出 / Build output ───────────────────────────────────────────
+dist/
+build/
+
+# ── 按需下载的识别组件 / On-demand whisper component ──────────────────
+# 运行期生成，绝不进仓库：whisper.cpp 运行时 + 1 GB 模型，
+# 平台相关、第三方许可各一，见 THIRD-PARTY-NOTICES.md
+extras/
+models/
+
+# ── 本地私有素材 / Local private material ─────────────────────────────
+# 备份、参考图片、个人规则等只在本机保留，绝不发布：全部放进 local\ 一个目录，
+# 克隆后只会看到 local\ 这个目录名，看不到里面有什么。
+# Backups, reference images and personal rules stay on this machine only;
+# everything lives inside the single local\ folder, so a clone only ever
+# sees that one folder name.
+local/

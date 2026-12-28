@@ -1,0 +1,3 @@
+# Only needed for building the exe - **not needed to run Symmix**.
+# That is why it is not in requirements.txt: normal users / daily main.py runs do not need it.
+pyinstaller>=6.10

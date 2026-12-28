@@ -1,0 +1,9 @@
+PySide6>=6.7
+soundfile>=0.12
+miniaudio>=1.61
+sounddevice>=0.4.6
+# The Windows wheel for numpy 2.6.0 is brand new and lacks cloud reputation yet, so Windows 11
+# Smart App Control blocks it (see T1); 2.5.x works on the reference machine, so cap <2.6 for now.
+numpy>=1.26,<2.6
+mutagen>=1.47
+Pillow>=10.0
